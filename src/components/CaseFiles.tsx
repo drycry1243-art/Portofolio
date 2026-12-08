@@ -47,7 +47,7 @@ export default function CaseFiles({ cases }: { cases: CaseFile[] }) {
               {c.title}
             </span>
             <span className="font-mono text-xs text-muted">{c.type}</span>
-            <span className="mt-3 text-sm leading-relaxed text-fg/80">{c.summary}</span>
+            <span className="mt-3 line-clamp-4 text-sm leading-relaxed text-fg/75">{c.summary}</span>
 
             {/* teaser that only appears on hover */}
             <span className="mt-0 grid grid-rows-[0fr] transition-all duration-300 group-hover:mt-4 group-hover:grid-rows-[1fr] group-focus-visible:mt-4 group-focus-visible:grid-rows-[1fr]">

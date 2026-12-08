@@ -15,10 +15,6 @@ export default function ScrollReveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(true);
-      return;
-    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -33,11 +29,11 @@ export default function ScrollReveal({
   return (
     <div
       ref={ref}
-      className={className}
+      className={`reveal ${className}`}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(32px)",
-        transition: "opacity 0.7s ease-out, transform 0.7s ease-out",
+        transform: visible ? "translateY(0)" : "translateY(20px)",
+        transition: "opacity 0.6s cubic-bezier(.2,.7,.2,1), transform 0.6s cubic-bezier(.2,.7,.2,1)",
       }}
     >
       {children}
