@@ -39,7 +39,7 @@ body {
   color: var(--bg);
 }
 
-/* faint grid behind everything */
+/* faint grid, used behind the hero only */
 .grid-bg {
   background-image:
     linear-gradient(to right, rgb(255 255 255 / 0.03) 1px, transparent 1px),
@@ -62,32 +62,27 @@ body {
   );
 }
 
-.glow {
-  text-shadow: 0 0 18px rgb(0 212 255 / 0.45);
-}
-
-/* Landing entrance animations (first load only) */
-@keyframes landing-text-up {
+/* Hero entrance: staggered via inline animation-delay */
+@keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(14px);
+    filter: blur(4px);
   }
 }
-.landing-text {
-  opacity: 0;
-  animation: landing-text-up 0.8s ease-out 0.3s forwards;
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.landing-sub {
-  opacity: 0;
-  animation: landing-text-up 0.8s ease-out 0.8s forwards;
+
+/* Command menu entrance */
+@keyframes cmdk-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
 }
-.landing-hint {
-  opacity: 0;
-  animation: landing-text-up 0.6s ease-out 1.4s forwards;
+dialog.cmdk[open] {
+  animation: cmdk-in 0.18s ease-out;
 }
 
 /* Card with gradient border */
@@ -114,30 +109,6 @@ body {
   transition: opacity 0.3s;
 }
 .card-glow:hover::before {
-  opacity: 1;
-}
-
-/* Stats card */
-.stat-card {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s;
-}
-.stat-card:hover {
-  transform: scale(1.03);
-}
-.stat-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.stat-card:hover::after {
   opacity: 1;
 }
 
@@ -206,7 +177,17 @@ dialog[open] .dossier {
 @media (prefers-reduced-motion: reduce) {
   .group:hover .scan,
   dialog[open] .dossier,
+  dialog.cmdk[open],
+  .hero-in,
   .float {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CaseFile } from "@/data/profile";
+import { OPEN_CASE_EVENT } from "./HeroTerminal";
 
 const SEVERITY: Record<CaseFile["severity"], string> = {
   Critical: "border-red/50 text-red",
@@ -13,6 +14,16 @@ const SEVERITY: Record<CaseFile["severity"], string> = {
 export default function CaseFiles({ cases }: { cases: CaseFile[] }) {
   const [open, setOpen] = useState<CaseFile | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+
+  // Lets the hero terminal's `open <n>` command open a case file.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const c = cases.find((x) => x.id === (e as CustomEvent<string>).detail);
+      if (c) setOpen(c);
+    };
+    window.addEventListener(OPEN_CASE_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CASE_EVENT, onOpen);
+  }, [cases]);
 
   useEffect(() => {
     const d = dialog.current;
@@ -47,7 +58,7 @@ export default function CaseFiles({ cases }: { cases: CaseFile[] }) {
               {c.title}
             </span>
             <span className="font-mono text-xs text-muted">{c.type}</span>
-            <span className="mt-3 text-sm leading-relaxed text-fg/80">{c.summary}</span>
+            <span className="mt-3 line-clamp-4 text-sm leading-relaxed text-fg/75">{c.summary}</span>
 
             {/* teaser that only appears on hover */}
             <span className="mt-0 grid grid-rows-[0fr] transition-all duration-300 group-hover:mt-4 group-hover:grid-rows-[1fr] group-focus-visible:mt-4 group-focus-visible:grid-rows-[1fr]">
