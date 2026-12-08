@@ -62,10 +62,6 @@ body {
   );
 }
 
-.glow {
-  text-shadow: 0 0 18px rgb(0 212 255 / 0.45);
-}
-
 /* Hero entrance: staggered via inline animation-delay */
 @keyframes hero-in {
   from {
@@ -113,30 +109,6 @@ dialog.cmdk[open] {
   transition: opacity 0.3s;
 }
 .card-glow:hover::before {
-  opacity: 1;
-}
-
-/* Stats card */
-.stat-card {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s;
-}
-.stat-card:hover {
-  transform: scale(1.03);
-}
-.stat-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.stat-card:hover::after {
   opacity: 1;
 }
 

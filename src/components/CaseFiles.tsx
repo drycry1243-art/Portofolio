@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CaseFile } from "@/data/profile";
+import { OPEN_CASE_EVENT } from "./HeroTerminal";
 
 const SEVERITY: Record<CaseFile["severity"], string> = {
   Critical: "border-red/50 text-red",
@@ -13,6 +14,16 @@ const SEVERITY: Record<CaseFile["severity"], string> = {
 export default function CaseFiles({ cases }: { cases: CaseFile[] }) {
   const [open, setOpen] = useState<CaseFile | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+
+  // Lets the hero terminal's `open <n>` command open a case file.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const c = cases.find((x) => x.id === (e as CustomEvent<string>).detail);
+      if (c) setOpen(c);
+    };
+    window.addEventListener(OPEN_CASE_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CASE_EVENT, onOpen);
+  }, [cases]);
 
   useEffect(() => {
     const d = dialog.current;

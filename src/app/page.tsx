@@ -117,6 +117,9 @@ export default function Home() {
 
         {/* Terminal */}
         <div className="py-16">
+          <p className="mb-4 font-mono text-xs text-muted">
+            <span className="text-accent">00</span> {"//"} shell <span className="text-muted/60">· it&apos;s real, click and type</span>
+          </p>
           <HeroTerminal />
         </div>
 
